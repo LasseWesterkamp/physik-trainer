@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physik-Trainer</title>
+<meta name="description" content="Physik bis Klasse 11 wiederholen: Erklärungen, Karteikarten, Verständnisfragen und Rechenaufgaben.">
+<meta name="theme-color" content="#3a5bd9">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="./styles.css">
+<script>
+  // Theme vor dem ersten Rendern setzen (kein Aufblitzen)
+  try {
+    const s = JSON.parse(localStorage.getItem('physiktrainer:v1') || '{}').settings || {};
+    if (s.theme && s.theme !== 'auto') document.documentElement.dataset.theme = s.theme;
+  } catch {}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Startseite">
+      <img src="./icons/icon.svg" alt="" width="28" height="28">
+      <span>Physik-Trainer</span>
+    </a>
+    <div class="topbar-right">
+      <span id="sync-dot" class="sync-dot" title="Sync"></span>
+      <a href="#/einstellungen" class="icon-btn" aria-label="Einstellungen" id="settings-link"></a>
+    </div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>Der Physik-Trainer braucht JavaScript.</noscript>
+</body>
+</html>

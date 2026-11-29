@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physik-Trainer: Selbsttest</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 60rem; }
+  .ok { color: #157a42; } .bad { color: #b42318; }
+  table { border-collapse: collapse; } td, th { padding: .2rem .7rem; border-bottom: 1px solid #ddd; text-align: left; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Selbsttest Inhalte &amp; Generatoren</h1>
+<p id="status">Läuft …</p>
+<pre id="errors"></pre>
+<table id="stats"></table>
+<script type="module">
+  import { runChecks } from './checks.js';
+  const t0 = performance.now();
+  const res = runChecks();
+  const ms = Math.round(performance.now() - t0);
+  const st = document.getElementById('status');
+  st.className = res.errors.length ? 'bad' : 'ok';
+  st.textContent = res.errors.length
+    ? `✗ ${res.errors.length} Fehler (${res.genRuns} Generator-Läufe, ${ms} ms)`
+    : `✓ Alle Prüfungen bestanden (${res.genRuns} Generator-Läufe, ${ms} ms)`;
+  document.getElementById('errors').textContent = res.errors.join('\n');
+  document.getElementById('stats').innerHTML = '<tr><th>Thema</th><th>Kl.</th><th>Karten</th><th>Fragen</th><th>Generatoren</th></tr>' +
+    res.stats.map((s) => `<tr><td>${s.title}</td><td>${s.grade}</td><td>${s.cards}</td><td>${s.questions}</td><td>${s.generators}</td></tr>`).join('');
+  window.__testResult = { errors: res.errors, genRuns: res.genRuns, topics: res.stats.length };
+</script>
+</body>
+</html>

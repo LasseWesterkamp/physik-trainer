@@ -1,0 +1,10 @@
+{
+  "name": "physik-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lern-Web-App zum Wiederholen des Physikstoffs bis Klasse 11 (Niedersachsen)",
+  "scripts": {
+    "test": "node tests/run.mjs"
+  }
+}

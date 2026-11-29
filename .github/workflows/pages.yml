@@ -1,0 +1,49 @@
+name: Test und Veröffentlichung
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: KaTeX für die Formelprüfung installieren
+        run: npm install katex@0.16.11 --no-save --no-package-lock
+      - name: Inhalte, Generatoren und Formeln prüfen
+        run: node tests/run.mjs
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seite zusammenstellen
+        run: |
+          mkdir _site
+          cp -r index.html styles.css sw.js manifest.webmanifest icons src content generators tests _site/
+          # Cache-Version an den Commit koppeln, damit Updates sicher ankommen
+          sed -i "s/const VERSION = 'pt-v1'/const VERSION = 'pt-${GITHUB_SHA::8}'/" _site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
