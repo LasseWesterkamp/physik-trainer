@@ -117,7 +117,7 @@ async function doSync() {
     const items = {}, days = {};
     let maxSynced = s.lastPull || null;
     for (let from = 0; ; from += 1000) {
-      let q = sb.from('progress').select('item_id,data,synced_at').order('synced_at').range(from, from + 999);
+      let q = sb.from('physik_progress').select('item_id,data,synced_at').order('synced_at').range(from, from + 999);
       if (s.lastPull) q = q.gt('synced_at', s.lastPull);
       const { data, error } = await q;
       if (error) throw error;
@@ -128,7 +128,7 @@ async function doSync() {
       }
       if (data.length < 1000) break;
     }
-    const { data: setRow, error: setErr } = await sb.from('user_settings').select('data').maybeSingle();
+    const { data: setRow, error: setErr } = await sb.from('physik_settings').select('data').maybeSingle();
     if (setErr) throw setErr;
     store.replaceFromRemote({ items, days, settings: setRow?.data });
 
@@ -139,11 +139,11 @@ async function doSync() {
     for (const [id, v] of Object.entries(st.items)) if ((v.u || 0) > since) rows.push({ item_id: id, data: v, updated_at: new Date(v.u).toISOString() });
     for (const [k, v] of Object.entries(st.days)) if ((v.u || 0) > since) rows.push({ item_id: '_day:' + k, data: v, updated_at: new Date(v.u).toISOString() });
     for (let i = 0; i < rows.length; i += 500) {
-      const { error } = await sb.from('progress').upsert(rows.slice(i, i + 500), { onConflict: 'user_id,item_id' });
+      const { error } = await sb.from('physik_progress').upsert(rows.slice(i, i + 500), { onConflict: 'user_id,item_id' });
       if (error) throw error;
     }
     if ((st.settings.u || 0) > since) {
-      const { error } = await sb.from('user_settings').upsert({ data: st.settings, updated_at: new Date(st.settings.u || Date.now()).toISOString() }, { onConflict: 'user_id' });
+      const { error } = await sb.from('physik_settings').upsert({ data: st.settings, updated_at: new Date(st.settings.u || Date.now()).toISOString() }, { onConflict: 'user_id' });
       if (error) throw error;
     }
     store.setSync({ lastPull: maxSynced, lastPush: startedAt, lastSyncAt: Date.now(), userId: user.id });

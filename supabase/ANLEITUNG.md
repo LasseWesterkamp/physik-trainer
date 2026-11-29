@@ -2,7 +2,10 @@
 
 Dauer: etwa 10 Minuten. Das kostenlose Supabase-Konto reicht völlig aus.
 
-## 1. Projekt anlegen
+## 1. Projekt anlegen oder bestehendes nutzen
+
+> **Bestehendes Projekt mitnutzen:** Das geht problemlos. Alle Tabellen heißen `physik_…` und haben eigene Sicherheitsregeln. Überspringe die Schritte unten und öffne einfach dein vorhandenes Projekt. In Schritt 3 die **Site URL nicht ändern** (sonst stört das dein anderes Projekt), sondern nur die Redirect-URL **hinzufügen**.
+
 
 1. Auf <https://supabase.com> anmelden (z. B. mit GitHub) und **New project** wählen.
 2. Name: z. B. `physik-trainer`. Region: **Central EU (Frankfurt)**. Ein sicheres Datenbank-Passwort vergeben und gut aufbewahren; du brauchst es für die App nicht.
@@ -12,7 +15,7 @@ Dauer: etwa 10 Minuten. Das kostenlose Supabase-Konto reicht völlig aus.
 
 1. Links **SQL Editor** → **New query**.
 2. Den kompletten Inhalt von [`schema.sql`](schema.sql) einfügen und **Run** klicken.
-3. Es sollte „Success. No rows returned“ erscheinen. Unter **Table Editor** gibt es jetzt `progress` und `user_settings`, beide mit dem Hinweis, dass RLS aktiv ist.
+3. Es sollte „Success. No rows returned“ erscheinen. Unter **Table Editor** gibt es jetzt `physik_progress` und `physik_settings`, beide mit dem Hinweis, dass RLS aktiv ist.
 
 ## 3. Login einstellen
 
